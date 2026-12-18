@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>설교 열매 점검 · 장유중앙교회</title>
+<meta name="theme-color" content="#6b3f7a">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="열매점검">
+<style>:root{--bg:#faf7f2;--card:#fff;--ink:#2b2622;--soft:#6f665e;--line:#e6dfd5;--accent:#6b3f7a;--accent2:#f3e7d8;--ok:#2f7a4a;--warn:#b3402a}
+*{box-sizing:border-box}
+html{font-size:18px}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Pretendard","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;line-height:1.6;-webkit-text-size-adjust:100%}
+header{background:var(--accent);color:#fff;padding:18px 18px 14px;position:sticky;top:0;z-index:5}
+header h1{margin:0;font-size:1.45rem;letter-spacing:-.02em}
+header p{margin:2px 0 0;font-size:.9rem;opacity:.9}
+.hbtns{position:absolute;right:12px;top:14px;display:flex;gap:6px}
+.hbtns button{background:rgba(255,255,255,.18);color:#fff;border:1px solid rgba(255,255,255,.4);border-radius:10px;padding:6px 10px;font-size:.8rem}
+main{max-width:760px;margin:0 auto;padding:16px 14px 60px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:14px}
+label{display:block;font-weight:700;margin:6px 0 6px;font-size:.95rem}
+input,textarea,select{width:100%;font:inherit;font-size:1.05rem;padding:12px 14px;border:2px solid var(--line);border-radius:12px;background:#fff;color:var(--ink)}
+input:focus,textarea:focus{outline:none;border-color:var(--accent)}
+textarea{min-height:110px;resize:vertical}
+.row{display:flex;gap:8px}
+.row>input{flex:1}
+button{font:inherit;cursor:pointer}
+.btn{background:var(--accent);color:#fff;border:0;border-radius:12px;padding:12px 18px;font-size:1.05rem;font-weight:700;white-space:nowrap}
+.btn.light{background:var(--accent2);color:var(--accent)}
+.btn.small{padding:7px 12px;font-size:.85rem;border-radius:10px}
+.tabs{display:flex;gap:6px;margin-bottom:12px}
+.tabs button{flex:1;padding:12px;border-radius:12px;border:2px solid var(--line);background:#fff;font-weight:700;font-size:1rem;color:var(--soft)}
+.tabs button.on{border-color:var(--accent);color:var(--accent);background:var(--accent2)}
+h2{font-size:1.1rem;margin:18px 4px 8px;color:var(--accent)}
+.item{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:10px}
+.item .t{font-weight:800;font-size:1.05rem}
+.item .m{color:var(--soft);font-size:.88rem;margin-top:2px}
+.item ul{margin:8px 0 0;padding-left:20px}
+.item .snip{margin-top:8px;font-size:.95rem;background:#fbf8f3;border-left:4px solid var(--accent2);padding:6px 10px;border-radius:6px}
+.item a{color:var(--accent);font-weight:700}
+.tag{display:inline-block;font-size:.75rem;padding:2px 8px;border-radius:99px;background:var(--accent2);color:var(--accent);margin-right:4px;font-weight:700;vertical-align:middle}
+.tag.ban{background:#fde3dd;color:var(--warn)}
+.tag.ok{background:#dff1e5;color:var(--ok)}
+mark{background:#ffe58a;padding:0 2px;border-radius:3px}
+.msg{padding:14px;border-radius:12px;background:#fff;border:1px dashed var(--line);color:var(--soft);text-align:center}
+.msg.err{color:var(--warn);border-color:#f2c2b8}
+.msg.good{color:var(--ok);border-color:#bfe2cb}
+.busy{padding:18px;text-align:center;color:var(--soft)}
+.spin{display:inline-block;width:18px;height:18px;border:3px solid var(--accent2);border-top-color:var(--accent);border-radius:50%;animation:sp 1s linear infinite;vertical-align:-3px;margin-right:8px}
+@keyframes sp{to{transform:rotate(360deg)}}
+.overlay{position:fixed;inset:0;background:rgba(43,38,34,.55);display:flex;align-items:center;justify-content:center;z-index:20;padding:20px}
+.overlay[hidden]{display:none}
+.overlay .box{max-width:420px;width:100%}
+.hint{font-size:.85rem;color:var(--soft);margin-top:6px}
+.ai{white-space:pre-wrap;background:#fffdf7;border:2px solid var(--accent2);border-radius:14px;padding:14px;font-size:1rem}
+.idxbar{display:flex;justify-content:space-between;align-items:center;gap:8px;max-width:760px;margin:0 auto;padding:8px 14px 0;font-size:.8rem;color:var(--soft)}
+.idxbar button{border:1px solid var(--line);background:#fff;border-radius:99px;padding:4px 10px;font-size:.8rem;color:var(--soft);white-space:nowrap}
+</style>
+<script src="app-common.js"></script>
+</head><body>
+<header><h1>🍇 설교 열매 점검</h1><p>설교 하나에서 다섯 열매를 다 맺었는지 확인합니다</p>
+<div class="hbtns"><button id="installBtn" hidden>📲 설치</button><button id="logout">🔒</button></div></header>
+<div class="idxbar"><span id="idxInfo">목차를 불러오는 중…</span><button id="refreshBtn">🔄 지금 새로고침</button></div>
+<main>
+  <div class="box">
+    <p style="margin:0">설교서재에 등록된 최근 설교마다 다섯 열매를 만들었는지 확인합니다. 칸을 누르면 <b>완료</b>, 다시 누르면 지워집니다. 🔗을 누르면 결과물 주소를 붙여 둘 수 있습니다.</p>
+  </div>
+  <div id="out"></div>
+  <button id="more" class="btn light" style="width:100%" hidden>지난 설교 더 보기</button>
+</main>
+<script>
+let FR = {}, SHOW = 15;
+function fruitsOf(id) { return FR[id] || INDEX.fruits.map(() => ''); }
+function chip(s, i) {
+  const v = fruitsOf(s.id)[i] || '';
+  return '<div class="fr' + (v ? ' done' : '') + '">' +
+    '<button class="frbtn" data-id="' + h(s.id) + '" data-i="' + i + '">' + (v ? '✅ ' : '⬜ ') + h(INDEX.fruits[i]) + '</button>' +
+    (/^https?:\/\//.test(v) ? '<a href="' + h(v) + '" target="_blank" rel="noopener" class="frlink">열기</a>' : '') +
+    '<button class="frset" data-id="' + h(s.id) + '" data-i="' + i + '" title="주소 붙이기">🔗</button></div>';
+}
+function card(s) {
+  const n = fruitsOf(s.id).filter(Boolean).length, total = INDEX.fruits.length;
+  return '<div class="item" id="s-' + h(s.id) + '">' +
+    '<span class="tag' + (n === total ? ' ok' : '') + '">' + n + ' / ' + total + '</span>' + (s.service ? '<span class="tag">' + h(s.service.slice(0, 24)) + '</span>' : '') +
+    '<div class="t">' + h(s.title || s.name) + '</div><div class="m">' + h(s.date || s.registered + ' 등록') + '</div>' +
+    '<div class="frs">' + INDEX.fruits.map((_, i) => chip(s, i)).join('') + '</div></div>';
+}
+function list() { return INDEX.sermons.filter(isSermonRecord).sort(bySort); }
+function render() {
+  if (!INDEX) return;
+  const all = list();
+  $('#out').innerHTML = all.length ? all.slice(0, SHOW).map(card).join('') : '<div class="msg">설교서재에서 설교 기록을 찾지 못했습니다.</div>';
+  $('#more').hidden = all.length <= SHOW;
+}
+async function loadFruits() {
+  FR = (await kvGet('fruits')) || {}; render();
+  try { FR = await api({ action: 'fruits' }); await kvSet('fruits', FR); render(); } catch (e) {}
+}
+async function setVal(id, i, value) {
+  const s = INDEX.sermons.find(x => x.id === id);
+  const arr = fruitsOf(id).slice(), old = arr[i];
+  arr[i] = value; FR[id] = arr; render();
+  try { await api({ action: 'setFruit', id, title: s.title || s.name, fruit: INDEX.fruits[i], value }, true); await kvSet('fruits', FR); }
+  catch (e) { arr[i] = old; render(); alert('저장하지 못했습니다: ' + e.message); }
+}
+document.addEventListener('click', e => {
+  const t = e.target;
+  if (t.classList.contains('frbtn')) setVal(t.dataset.id, +t.dataset.i, fruitsOf(t.dataset.id)[+t.dataset.i] ? '' : '완료');
+  if (t.classList.contains('frset')) {
+    const i = +t.dataset.i, cur = fruitsOf(t.dataset.id)[i];
+    const url = prompt(INDEX.fruits[i] + ' 주소를 붙여 넣으세요 (비우면 지움)', /^https?:/.test(cur) ? cur : '');
+    if (url !== null) setVal(t.dataset.id, i, url.trim());
+  }
+  if (t.id === 'more') { SHOW += 15; render(); }
+});
+window.onUnlocked = () => { busy($('#out'), '목차를 받는 중입니다…'); ensureIndex(() => { render(); }); loadFruits(); };
+window.onIndexRefreshed = render;
+</script>
+<style>
+.frs{display:flex;flex-direction:column;gap:6px;margin-top:10px}
+.fr{display:flex;gap:6px;align-items:center}
+.frbtn{flex:1;text-align:left;padding:10px 12px;border-radius:10px;border:2px solid var(--line);background:#fff;font-size:1rem;font-weight:700;color:var(--soft)}
+.fr.done .frbtn{border-color:#bfe2cb;background:#effaf2;color:var(--ok)}
+.frset{border:2px solid var(--line);background:#fff;border-radius:10px;padding:8px 10px}
+.frlink{font-size:.9rem;color:var(--accent);font-weight:700;padding:0 4px}
+</style>
+
+<!-- 공통: 비밀번호 화면 + 설치 안내 (각 앱 index.html 아래쪽에 들어감) -->
+<div id="lock" class="overlay" hidden>
+  <div class="box">
+    <label for="pwInput">🔒 교역자 전용</label>
+    <p id="lockMsg" class="hint"></p>
+    <div class="row"><input id="pwInput" type="password" inputmode="numeric" autocomplete="current-password" placeholder="비밀번호"><button id="pwBtn" class="btn">열기</button></div>
+  </div>
+</div>
+<div id="installGuide" class="overlay" hidden>
+  <div class="box">
+    <label>📲 홈 화면에 설치하기</label>
+    <div id="iosGuide"><p>① 아래쪽 <b>공유 버튼(□↑)</b>을 누릅니다.<br>② <b>'홈 화면에 추가'</b>를 누릅니다.<br>③ 오른쪽 위 <b>'추가'</b>를 누르면 끝입니다.</p></div>
+    <div id="androidGuide"><p>① 오른쪽 위 <b>점 세 개(⋮)</b>를 누릅니다.<br>② <b>'홈 화면에 추가'</b> 또는 <b>'앱 설치'</b>를 누릅니다.<br>③ <b>'설치'</b>를 누르면 끝입니다.</p></div>
+    <button id="installClose" class="btn" style="width:100%">알겠습니다</button>
+  </div>
+</div>
+
+</body></html>
